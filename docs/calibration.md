@@ -1,5 +1,7 @@
 # How the identity cutoffs were chosen
 
+Measured on BRULEEdb 0.1.0 (11,639 sequences); 0.1.1 has 26 entries fewer.
+
 Every database sequence was searched against the database with its own species hidden. This imitates an unknown species. The table shows how often the best remaining hit has the right name.
 
 | Identity of the best hit | Sequences | Phylum | Class | Order | Family | Genus |

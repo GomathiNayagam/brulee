@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "brulee"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lean pipeline and reference database for profiling archaea with the rpoA1 amplicon G-Arc270"
 readme = "README.md"
 license = {text = "MIT"}

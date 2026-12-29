@@ -2,7 +2,7 @@
 
 **B**asic **R**poA1 **U**tility for **L**ineage **E**numeration in **E**nvironments: a small pipeline and database for profiling **archaea** with the RNA polymerase gene *rpoA1* instead of 16S rRNA. From the author of [CUSTARD](https://github.com/uwyomagelab/custard), the pipeline for bacterial *rpoC*.
 
-> **Status: early version (0.1).** Tested on simulated reads and computer PCR only. Laboratory tests have not been reported yet.
+> **Status: early version (0.1.1).** Tested on simulated reads and computer PCR only. Laboratory tests have not been reported yet.
 
 ## Install
 Needs Python 3.9+, [cutadapt](https://cutadapt.readthedocs.io), [vsearch](https://github.com/torognes/vsearch) and, for Illumina reads, R with [DADA2](https://benjjneb.github.io/dada2/).
@@ -52,8 +52,19 @@ Use the forward primer with **one** of the two reverse primers. Computer PCR, ex
 
 Green algae of lichens can give a product of about 455-620 bp. Cut the 267 bp band from a gel when algae are present.
 
+## Compared with 16S rRNA
+3,299 archaeal species of GTDB r232 with both markers available, 16S region of A519F/Arch915R (about 420 bp):
+
+| Marker | Species that share a sequence with another species |
+|---|---|
+| 16S rRNA | 656 (20%) |
+| rpoA1 (BRULEEdb 0.1.1) | 41 (1.2%) |
+| Both markers | 17 (0.5%) |
+
+16S uses one gene per species, rpoA1 all sequences in the database. BRULEEdb was cleaned of clear contamination; the 16S genes were used as GTDB provides them.
+
 ## Test on simulated reads
-Three simulated data sets, each with a two-species sample, a 12-species sample with algae and bacteria, and six species removed from the database.
+Done with version 0.1.0. Three simulated data sets, each with a two-species sample, a 12-species sample with algae and bacteria, and six species removed from the database.
 
 | Reads | Known species found | Wrong species names | Abundance error (Bray-Curtis) |
 |---|---|---|---|
@@ -67,7 +78,7 @@ Of the 18 species removed from the database, 17 were named correctly down to the
 - Simulated reads are easier than real ones.
 - Nanopore: species closer than about 3% are merged into one cluster.
 - About 2% of the database sequences contain a stretch similar to the reverse primer and may be cut short by the trimming step.
-- 215 species share their sequence with another species.
+- 171 species share a sequence with another species.
 
 ## Database
 Formatted files for vsearch, DADA2 and QIIME 2 are in [`database/`](database/).
